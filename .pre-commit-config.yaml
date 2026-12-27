@@ -18,4 +18,5 @@ repos:
         entry: mdl
         language: ruby
         files: \.(md|mdown|markdown)$
+        exclude: ^AGENTS\.md$  # shared guardrails block keeps explicit numbering (MD029)
         args: ['-r', '~MD013']
