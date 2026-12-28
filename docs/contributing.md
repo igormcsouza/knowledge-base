@@ -1,5 +1,9 @@
 ---
 title: Contributing
+hide:
+
+- path
+
 tags:
 
 - contributing
@@ -33,6 +37,7 @@ Otherwise, it's a knowledge-base topic. Does it fit an existing category?
   → docs/knowledge/devops-tools/
   → docs/knowledge/architecture/
   → docs/knowledge/databases/
+  → docs/knowledge/data-engineering/
   → docs/knowledge/algorithms/
 
 Doesn't fit any of those?
@@ -58,6 +63,9 @@ once a category has enough related articles that a sub-grouping actually clarifi
 structure. **You never need to edit `mkdocs.yml` to add a page.** Drop the file in the
 right folder and it appears in the nav on the next build. This is deliberate: it's what
 keeps "add a topic" a one-file action.
+
+The one exception is the **Home** tab: `hooks/home_section.py` groups the Welcome,
+Contributing and Getting Started pages under it.
 
 The only reason to touch `mkdocs.yml` is a genuine site-config change (theme, plugins,
 extensions) — not routine content additions.
@@ -154,6 +162,8 @@ of just a pile of independent files.
 
 ## 7. Preview Locally Before Committing
 
+You need Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
 ```bash
 uv sync
 uv run mkdocs serve
@@ -162,6 +172,9 @@ uv run mkdocs serve
 Then open `http://127.0.0.1:8000` — the site reloads automatically as you edit. Worth
 doing for anything with math, tables, or admonitions, since those are the easiest things
 to get subtly wrong in raw markdown.
+
+Merging to `main` deploys the site to GitHub Pages through GitHub Actions; there is no
+manual step.
 
 ## 8. Special Sections
 
