@@ -190,6 +190,13 @@ instead of buffering it.
 | Portability | Lambda-specific handler | Same image runs on Fargate, App Runner, or a laptop unchanged |
 | Cold start | Slightly lighter — no extra process | Slightly heavier — spins up a real HTTP server process |
 
+!!! warning "Mangum and the MCP SDK's session manager"
+    The official SDK's Streamable HTTP session manager can be started **only once** per
+    instance, while Mangum runs the app's startup on **every invocation**. The second
+    request to a warm Lambda fails. Either run a real server (the Web Adapter starts it
+    once per execution environment) or, for a stateless server with a few tools, handle
+    the JSON-RPC protocol yourself.
+
 !!! note "Why this matters specifically for MCP"
     Streamable HTTP relies on being able to push more than one message per
     request when a tool call is long-running. A buffering adapter silently

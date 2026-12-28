@@ -68,6 +68,35 @@ def handler(event: dict, context) -> dict:
     return {"batchItemFailures": failures}
 ```
 
+## Idle Queues Are Not Free
+
+A Lambda event source mapping polls its queue continuously, even when it is empty, and
+every poll is a billed SQS request. On a low-traffic app this reached **864k of the 1M
+free-tier requests in a month**.
+
+When a few minutes of delay are acceptable, drop the event source mapping and let an
+EventBridge schedule invoke a consumer that drains the queue:
+
+```python
+def drain(event, context):
+    # leave enough time to finish the message in hand
+    while context.get_remaining_time_in_millis() > 60_000:
+        response = sqs.receive_message(QueueUrl=QUEUE_URL, WaitTimeSeconds=2)
+        if not response.get("Messages"):
+            return
+        for message in response["Messages"]:
+            process(message["Body"])  # raising leaves it to be redelivered
+            sqs.delete_message(
+                QueueUrl=QUEUE_URL, ReceiptHandle=message["ReceiptHandle"]
+            )
+```
+
+- The trade is **latency for cost**: each pipeline stage adds up to one interval.
+- Make the interval longer than the function timeout, so runs do not overlap.
+- Set the visibility timeout to about 6x the consumer's timeout, and keep the
+  dead-letter queue: nothing else bounds retries.
+- `ReportBatchItemFailures` does not apply here. The code deletes what succeeded.
+
 ## Idempotency Is Not Optional
 
 SQS's at-least-once delivery means a consumer **will** see duplicate

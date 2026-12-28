@@ -36,6 +36,8 @@ concepts that hold up regardless of which specific database you're using.
 - [Zero-Downtime Migrations](zero-downtime-migrations.md) — the
   expand/contract pattern for schema changes that survive a rolling
   deploy.
+- [DynamoDB Patterns](dynamodb.md): conditional writes, atomic counters, index
+  consistency and TTL.
 
 ## Contributing
 

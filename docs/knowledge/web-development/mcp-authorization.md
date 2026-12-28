@@ -189,6 +189,11 @@ grant row, all pointing at the approving user's id. That gives:
 - **The 401 must carry the right `WWW-Authenticate`.** Frameworks and proxies often
   emit their own; the client then never finds the metadata and reports a generic
   "couldn't connect".
+- **AWS Lambda Function URLs rename that header** to
+  `x-amzn-remapped-www-authenticate`, so discovery fails ("Couldn't determine how this
+  server signs in"). Behind CloudFront, add it back with a **response headers policy** on
+  the `/mcp` behaviour. A viewer-response CloudFront Function does not work: it never
+  runs when the origin answers 4xx, which is exactly when the header is needed.
 - **Discovery is path-sensitive.** Clients try both
   `/.well-known/oauth-protected-resource` and the path-suffixed
   `/.well-known/oauth-protected-resource/mcp`. Serve both.

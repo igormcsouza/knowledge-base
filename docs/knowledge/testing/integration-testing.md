@@ -89,6 +89,19 @@ Integration tests are precisely the layer where the choice of double matters mos
     speed trade-off for logic that doesn't touch those areas — not a safe universal
     substitute for "test against Postgres."
 
+### A Fake Must Speak the Real Format
+
+A fake is only as good as its assumptions. A local stand-in for a partner service
+returned amounts in **reais** (`12.5`) while the real one returned **centavos**
+(`1250`). The code read the stand-in correctly, every test passed, and the bug reached
+production.
+
+- Copy units, types, date formats, status codes and field names from the real service's
+  documentation or a recorded response, not from what the calling code expects.
+- When the same person writes the client and the fake in one sitting, both share one
+  misunderstanding. Keep a real sample payload as a fixture and test against it.
+- [Contract testing](#contract-testing-briefly) automates this when you own both sides.
+
 ## Testcontainers: Real Dependencies in CI
 
 **Testcontainers** spins up real, disposable Docker containers (Postgres, Redis, Kafka,
