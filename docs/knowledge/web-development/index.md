@@ -47,6 +47,8 @@ Frameworks, patterns, and practical notes for building and shipping web applicat
 - [API Optimization & Resilience](api-optimization-resilience.md) — cold
   starts, exponential backoff with jitter, circuit breakers, and
   idempotency keys at the API-client level.
+- [Untrusted Input](untrusted-input.md): prompt injection in tool results and
+  SSRF when fetching user-supplied URLs.
 
 ## Contributing
 
