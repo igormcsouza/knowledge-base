@@ -30,6 +30,7 @@ work) and practice (what actually happens when you build and ship them).
   deterministic "done", context as a budget.
 - [Evaluating LLM Agents](evaluating-llm-agents.md): noise, paired comparisons, and
   questioning limits before optimizing inside them.
+- [LLM Pipelines](llm-pipelines.md): human gates, paid calls, retries and LangGraph traps.
 
 ## Contributing
 

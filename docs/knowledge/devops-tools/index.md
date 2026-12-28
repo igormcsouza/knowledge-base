@@ -31,6 +31,8 @@ software engineering.
   workflows vs. composite actions.
 - [Load Balancing](load-balancing.md) — Layer 4 vs. Layer 7, balancing
   algorithms, health checks, and sticky sessions.
+- [Cloudflare](cloudflare.md): hosting a small site for US$0, free plan limits,
+  and isolating several clients in one account.
 
 ## AWS
 

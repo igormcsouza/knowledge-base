@@ -31,6 +31,8 @@ within a service, and how services communicate with each other.
 - [Senior Software Engineer Architecture Interview Cheat Sheet](senior-interview-cheat-sheet.md)
   — a problem-to-pattern table for recurring architecture and
   distributed-systems interview questions, plus a response template.
+- [Money and Dates in Backends](money-and-dates.md): integer cents, the user's
+  time zone, and strict input with lenient stored rows.
 
 ## Patterns
 

@@ -97,3 +97,4 @@ or just "now I know to look here first."
 - [WiFi Card Drops Connection Under Load Due to PCIe Power Management (mt7925e Forced Reassociation)](wifi-card-pcie-power-reassociation-drops.md)
 - [Bluetooth Keyboard and Mouse Don't Come Back After Idle (BlueZ 5.85)](bluetooth-le-input-not-reconnecting.md)
 - [Android TV Always Loading: Memory Starvation, Not the Network](android-tv-memory-starvation.md)
+- [Git Repositories Corrupted After Moving Folders Through Cloud Storage](git-corrupted-objects-after-copy.md)
