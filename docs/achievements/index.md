@@ -81,4 +81,12 @@ What I learned, trade-offs accepted, and how I'd tell this story in an interview
 
 Newest first.
 
+- [tether: a 9B Local Model Went from 51.5% to 66.2%](tether-small-model-harness.md) — 2026-12
+- [Rescued a 1 GB Android TV](android-tv-rescue.md) — 2026-12-25
+- [Read-Aloud Cleanup: Split Words and Leaked Headers to Zero](bookloud-pdf-text-cleanup.md) — 2026-12
 - [Draftr: Cut a Slow Endpoint's p95 from ~2.3 s to ~0.24 s by Moving S3 Deletes to a Background Task](draftr-p95-latency-background-s3-deletes.md) — 2026-10-04
+- [Replaced SSH Polling with Kafka: ~10 s to ~2 s](kafka-migration-latency.md) — DataArt
+- [Linux Distro Upgrade: Breaking Bugs Found Before Rollout](linux-distro-upgrade.md) — DataArt
+- [Cut Bill Loss from ~20% to ~1%](bill-loss-rabbitmq.md) — Liber Capital
+- [Parallel Model Calls with asyncio: 25 s to 2 s](asyncio-ml-latency.md) — Dell Lead
+- [Video Text Extraction: ~85% to ~95%](video-text-extraction-model.md) — Deeper Systems

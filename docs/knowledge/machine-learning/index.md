@@ -26,6 +26,10 @@ work) and practice (what actually happens when you build and ship them).
 - [Amazon Bedrock AgentCore: Production Infrastructure for AI Agents](aws-bedrock-agentcore.md) —
   what AgentCore is, how it differs from LangChain/LangGraph and the LLM provider, and a
   migration path for an existing agent.
+- [Agent Harness Design for Small Models](agent-harness-design.md): one action,
+  deterministic "done", context as a budget.
+- [Evaluating LLM Agents](evaluating-llm-agents.md): noise, paired comparisons, and
+  questioning limits before optimizing inside them.
 
 ## Contributing
 
