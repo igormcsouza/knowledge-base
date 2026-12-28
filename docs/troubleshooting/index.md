@@ -95,3 +95,4 @@ or just "now I know to look here first."
 - [Intermittent "CORS Error" / "Failed to Fetch" That's Actually a Stale Browser Cache](stale-browser-cache-fetch-cors-error.md)
 - [WiFi Bufferbloat Collapses the Connection When Streaming to a LAN Device (Expo, Steam Link)](wifi-bufferbloat-lan-streaming-drops.md)
 - [WiFi Card Drops Connection Under Load Due to PCIe Power Management (mt7925e Forced Reassociation)](wifi-card-pcie-power-reassociation-drops.md)
+- [Bluetooth Keyboard and Mouse Don't Come Back After Idle (BlueZ 5.85)](bluetooth-le-input-not-reconnecting.md)
